@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 
 try:
     df = pd.read_csv("resultados_experimentos.csv")
-    except FileNotFoundError:
+except FileNotFoundError:
         print("❌ AÑADO ESTO: No se encuentra 'resultados\_experimentos.csv'. Ejecuta primero ./dijkstra")
         exit()
 
