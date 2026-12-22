@@ -6,6 +6,7 @@
 #include <limits>
 #include <algorithm>
 #include <string>
+#include <chrono> // Para medir el tiempo de ejecución en nanosegundos
 
 using namespace std;
 
@@ -67,6 +68,9 @@ void cargarGrafo(const string& filename) {
 
 // 2. Algoritmo de Dijkstra con Salida Formateada
 void dijkstra(long long start_node, long long end_node, const string& nombre_origen, const string& nombre_destino) {
+    
+    auto inicio_cpu = chrono::high_resolution_clock::now(); // El inico de medición del tiempo de ejecución
+
     unordered_map<long long, double> dist;
     unordered_map<long long, long long> parent;
 
@@ -79,10 +83,14 @@ void dijkstra(long long start_node, long long end_node, const string& nombre_ori
     dist[start_node] = 0.0;
     pq.push({0.0, start_node});
 
+    int nodos_explorados = 0;
+    
     while (!pq.empty()) {
         auto [tiempo_actual, u] = pq.top();
         pq.pop();
 
+        nodos_explorados++;
+        
         if (tiempo_actual > dist[u]) continue;
         if (u == end_node) break;
 
@@ -121,6 +129,10 @@ void dijkstra(long long start_node, long long end_node, const string& nombre_ori
         }
     }
 
+
+    auto fin_cpu = chrono::high_resolution_clock::now();
+    double tiempo_cpu_ms = chrono::duration<double, milli>(fin_cpu - inicio_cpu).count();
+    
     // Formatear tiempo
     int total_segundos = static_cast<int>(dist[end_node]);
     int minutos = total_segundos / 60;
@@ -151,6 +163,13 @@ int main() {
     // 1. Cargar el mapa en memoria
     cargarGrafo("london.graph");
 
+    ofstream csv("resultados_experimentos.csv");
+    if (csv.is_open()) {
+		csv << "Origen, Destino, Tiempo_min, Distancia_km, Nodos_explorados, Tiempo_CPU_ms\n";
+		csv.close();
+	}
+
+    
     // 2. Definir el catálogo de Puntos de Interés
     vector<POI> lista_pois = {
         {"Wembley Stadium", 1770721450},
