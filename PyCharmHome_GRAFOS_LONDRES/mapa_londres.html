@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_9f0d4702c5b3ef1d613be3293d84bd61 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    
+            
+        
+    
+            
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_9f0d4702c5b3ef1d613be3293d84bd61" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_9f0d4702c5b3ef1d613be3293d84bd61 = L.map(
+                "map_9f0d4702c5b3ef1d613be3293d84bd61",
+                {
+                    center: [51.5131, -0.140706],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 12,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_1ba60eb82404b13f8a9526263584fabf = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_1ba60eb82404b13f8a9526263584fabf.addTo(map_9f0d4702c5b3ef1d613be3293d84bd61);
+        
+    
+            var poly_line_af96d76e5309e624543a9bc2c21ec6ea = L.polyline(
+                [[51.5542, -0.110393], [51.5541, -0.110381], [51.5541, -0.110619], [51.5527, -0.112326], [51.552, -0.111487], [51.5513, -0.110492], [51.5509, -0.109995], [51.5507, -0.110177], [51.5497, -0.110804], [51.5496, -0.110815], [51.5494, -0.111539], [51.5489, -0.113012], [51.5486, -0.113932], [51.5482, -0.114701], [51.5473, -0.116535], [51.5471, -0.116947], [51.5468, -0.118062], [51.5461, -0.117959], [51.5457, -0.117887], [51.5449, -0.117731], [51.5439, -0.117558], [51.5422, -0.11727], [51.5421, -0.117257], [51.5419, -0.117206], [51.5414, -0.117117], [51.5394, -0.11677], [51.5387, -0.116647], [51.5381, -0.116547], [51.5369, -0.116546], [51.5356, -0.116874], [51.5344, -0.117632], [51.5343, -0.117667], [51.5338, -0.118402], [51.5335, -0.11871], [51.5333, -0.118962], [51.5327, -0.119786], [51.5326, -0.119819], [51.5322, -0.120404], [51.532, -0.120655], [51.5317, -0.120832], [51.5317, -0.120843], [51.5313, -0.12095], [51.5309, -0.120993], [51.5308, -0.120975], [51.5304, -0.121098], [51.5306, -0.121823], [51.5306, -0.122528], [51.5303, -0.123184], [51.5302, -0.123544], [51.53, -0.123778], [51.5298, -0.124318], [51.5291, -0.126109], [51.5291, -0.126196], [51.529, -0.126338], [51.5284, -0.127868], [51.5283, -0.128106], [51.5283, -0.128307], [51.528, -0.128854], [51.5277, -0.12968], [51.5274, -0.130447], [51.5274, -0.130507], [51.5273, -0.130755], [51.5268, -0.132088], [51.5263, -0.133571], [51.5257, -0.13535], [51.5243, -0.14083], [51.5241, -0.141873], [51.5239, -0.142862], [51.5237, -0.143615], [51.5236, -0.143666], [51.5235, -0.143916], [51.5232, -0.144151], [51.5224, -0.143747], [51.522, -0.143566], [51.5213, -0.143272], [51.5208, -0.143021], [51.5201, -0.142724], [51.5191, -0.142271], [51.5189, -0.142184], [51.5183, -0.1419], [51.5178, -0.143121], [51.5174, -0.142856], [51.5164, -0.142437], [51.516, -0.14226], [51.5159, -0.142143], [51.5153, -0.141966], [51.5152, -0.141946], [51.5144, -0.141649], [51.514, -0.14141], [51.5137, -0.141148], [51.5131, -0.140618], [51.5131, -0.140706], [51.5123, -0.141833], [51.5116, -0.142661], [51.5112, -0.143281], [51.5109, -0.143798], [51.5109, -0.143915], [51.5102, -0.145445], [51.51, -0.14554], [51.5094, -0.144723], [51.5091, -0.144675], [51.509, -0.144772], [51.5089, -0.145056], [51.5087, -0.14536], [51.5078, -0.145072], [51.5064, -0.143497], [51.5062, -0.144034], [51.506, -0.144328], [51.5059, -0.14442], [51.505, -0.146215], [51.5042, -0.14766], [51.5023, -0.156264], [51.5023, -0.156571], [51.5023, -0.157023], [51.5023, -0.158165], [51.502, -0.15931], [51.5017, -0.16038], [51.5017, -0.160556], [51.5014, -0.161221], [51.5012, -0.161591], [51.5007, -0.162087], [51.4998, -0.163315], [51.4992, -0.164486], [51.4988, -0.165238], [51.4987, -0.16541], [51.4985, -0.165701], [51.4984, -0.165976], [51.4982, -0.166229], [51.4979, -0.166862], [51.4976, -0.167392], [51.4974, -0.167737], [51.4971, -0.168205], [51.4967, -0.168897], [51.4964, -0.169175], [51.4962, -0.169307], [51.4958, -0.169314], [51.4953, -0.169101], [51.4948, -0.16877], [51.4948, -0.168755], [51.4946, -0.168705], [51.4939, -0.168841], [51.4937, -0.168822], [51.4935, -0.168912], [51.4934, -0.169106], [51.4933, -0.169186], [51.4931, -0.169454], [51.493, -0.169671], [51.4922, -0.171029], [51.4919, -0.171609], [51.4919, -0.171644], [51.4918, -0.171764], [51.4916, -0.172116], [51.4911, -0.172952], [51.4909, -0.173292], [51.4906, -0.173757], [51.4902, -0.174498], [51.4898, -0.174994], [51.4898, -0.175072], [51.4894, -0.175593], [51.4889, -0.176261], [51.4885, -0.176826], [51.4885, -0.176912], [51.4877, -0.178128], [51.4871, -0.1791], [51.4866, -0.179804], [51.4863, -0.180435], [51.4862, -0.180552], [51.4859, -0.181169], [51.4857, -0.181346], [51.4856, -0.18165], [51.4854, -0.181999], [51.485, -0.182683], [51.4846, -0.183401], [51.4841, -0.184279], [51.4837, -0.184878], [51.4833, -0.185443], [51.4831, -0.185769], [51.4827, -0.186357], [51.4821, -0.186976], [51.481, -0.188223], [51.4808, -0.188449], [51.4803, -0.192174]],
+                {"bubblingMouseEvents": true, "color": "#1E90FF", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#1E90FF", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 6}
+            ).addTo(map_9f0d4702c5b3ef1d613be3293d84bd61);
+        
+    
+            poly_line_af96d76e5309e624543a9bc2c21ec6ea.bindTooltip(
+                `<div>
+                     Ruta Óptima (Dijkstra)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_c533db23d46b84f2d42ef9b00ecf8540 = L.marker(
+                [51.5542, -0.110393],
+                {
+}
+            ).addTo(map_9f0d4702c5b3ef1d613be3293d84bd61);
+        
+    
+            var icon_6ccfca4f6857319b1a2d0bd66646c570 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "play",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d2d54a71aae874da485f0e7b1dc5deca = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_90ca7eb44bdaec8d488d0f315ed050dc = $(`<div id="html_90ca7eb44bdaec8d488d0f315ed050dc" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; text-align: center; min-width: 170px;">         <h4 style="margin: 5px 0; color: #2E7D32;">🏁 INICIO DE RUTA</h4>         <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=51.5542,-0.110393" target="_blank" style="display: inline-block; padding: 6px 10px; background-color: #4CAF50; color: white; text-decoration: none; border-radius: 4px; font-weight: bold; font-size: 12px; margin-top: 5px;">             📸 Ver en Street View         </a>     </div>     </div>`)[0];
+                popup_d2d54a71aae874da485f0e7b1dc5deca.setContent(html_90ca7eb44bdaec8d488d0f315ed050dc);
+            
+        
+
+        marker_c533db23d46b84f2d42ef9b00ecf8540.bindPopup(popup_d2d54a71aae874da485f0e7b1dc5deca)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_c533db23d46b84f2d42ef9b00ecf8540.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_c533db23d46b84f2d42ef9b00ecf8540.setIcon(icon_6ccfca4f6857319b1a2d0bd66646c570);
+            
+    
+            var marker_d83faf4c9e34ebfe5ceea97d3cf0abd5 = L.marker(
+                [51.4803, -0.192174],
+                {
+}
+            ).addTo(map_9f0d4702c5b3ef1d613be3293d84bd61);
+        
+    
+            var icon_5b4baaaa7d4fd7b63f64a37c46d0064b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "flag",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c524ef0ca8b311c8e886eea192ac4b69 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_b10631aa7d0f23369500c0fe94e283ff = $(`<div id="html_b10631aa7d0f23369500c0fe94e283ff" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; text-align: center; min-width: 170px;">         <h4 style="margin: 5px 0; color: #C62828;">🎯 DESTINO</h4>         <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=51.4803,-0.192174" target="_blank" style="display: inline-block; padding: 6px 10px; background-color: #F44336; color: white; text-decoration: none; border-radius: 4px; font-weight: bold; font-size: 12px; margin-top: 5px;">             📸 Ver en Street View         </a>     </div>     </div>`)[0];
+                popup_c524ef0ca8b311c8e886eea192ac4b69.setContent(html_b10631aa7d0f23369500c0fe94e283ff);
+            
+        
+
+        marker_d83faf4c9e34ebfe5ceea97d3cf0abd5.bindPopup(popup_c524ef0ca8b311c8e886eea192ac4b69)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_d83faf4c9e34ebfe5ceea97d3cf0abd5.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_d83faf4c9e34ebfe5ceea97d3cf0abd5.setIcon(icon_5b4baaaa7d4fd7b63f64a37c46d0064b);
+            
+    
+            var circle_marker_b3d1d58e4e3f74298dc13869590d8861 = L.circleMarker(
+                [51.556, -0.2796],
+                {"bubblingMouseEvents": true, "color": "#8A2BE2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8A2BE2", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9f0d4702c5b3ef1d613be3293d84bd61);
+        
+    
+        var popup_d3e50897c8f0335f35d39685e4f2574c = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_380b48d9bdfb9b95c5c02408756e6ed8 = $(`<div id="html_380b48d9bdfb9b95c5c02408756e6ed8" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; min-width: 160px; text-align: center;">         <b style="font-size: 13px;">Wembley Stadium</b><br>         <span style="font-size: 11px; color: #666;">Node ID: <code>1770721450</code></span><br><br>         <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=51.556,-0.2796" target="_blank" style="display: inline-block; padding: 5px 10px; background-color: #4285F4; color: white; text-decoration: none; border-radius: 4px; font-size: 11px; font-weight: bold;">             📸 Abrir Street View         </a>     </div>     </div>`)[0];
+                popup_d3e50897c8f0335f35d39685e4f2574c.setContent(html_380b48d9bdfb9b95c5c02408756e6ed8);
+            
+        
+
+        circle_marker_b3d1d58e4e3f74298dc13869590d8861.bindPopup(popup_d3e50897c8f0335f35d39685e4f2574c)
+        ;
+
+        
+    
+    
+            var circle_marker_f1a7be536e865a1e79860ff3867466e8 = L.circleMarker(
+                [51.5549, -0.1084],
+                {"bubblingMouseEvents": true, "color": "#8A2BE2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8A2BE2", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9f0d4702c5b3ef1d613be3293d84bd61);
+        
+    
+        var popup_7ba202b1da7a1c56a6b5eec0721e943e = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_5791333bf2e5bae3e727ac2108485c6d = $(`<div id="html_5791333bf2e5bae3e727ac2108485c6d" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; min-width: 160px; text-align: center;">         <b style="font-size: 13px;">Emirates Stadium</b><br>         <span style="font-size: 11px; color: #666;">Node ID: <code>279624861</code></span><br><br>         <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=51.5549,-0.1084" target="_blank" style="display: inline-block; padding: 5px 10px; background-color: #4285F4; color: white; text-decoration: none; border-radius: 4px; font-size: 11px; font-weight: bold;">             📸 Abrir Street View         </a>     </div>     </div>`)[0];
+                popup_7ba202b1da7a1c56a6b5eec0721e943e.setContent(html_5791333bf2e5bae3e727ac2108485c6d);
+            
+        
+
+        circle_marker_f1a7be536e865a1e79860ff3867466e8.bindPopup(popup_7ba202b1da7a1c56a6b5eec0721e943e)
+        ;
+
+        
+    
+    
+            var circle_marker_d96cf580872c81675f0463bf15a80434 = L.circleMarker(
+                [51.6042, -0.0662],
+                {"bubblingMouseEvents": true, "color": "#8A2BE2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8A2BE2", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9f0d4702c5b3ef1d613be3293d84bd61);
+        
+    
+        var popup_a971ea2f09db037a41ad14184957e835 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_3bcd1a430eac921eba45cef1aa67ef69 = $(`<div id="html_3bcd1a430eac921eba45cef1aa67ef69" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; min-width: 160px; text-align: center;">         <b style="font-size: 13px;">Tottenham Hotspur Stadium</b><br>         <span style="font-size: 11px; color: #666;">Node ID: <code>43679852</code></span><br><br>         <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=51.6042,-0.0662" target="_blank" style="display: inline-block; padding: 5px 10px; background-color: #4285F4; color: white; text-decoration: none; border-radius: 4px; font-size: 11px; font-weight: bold;">             📸 Abrir Street View         </a>     </div>     </div>`)[0];
+                popup_a971ea2f09db037a41ad14184957e835.setContent(html_3bcd1a430eac921eba45cef1aa67ef69);
+            
+        
+
+        circle_marker_d96cf580872c81675f0463bf15a80434.bindPopup(popup_a971ea2f09db037a41ad14184957e835)
+        ;
+
+        
+    
+    
+            var circle_marker_fb042d55759368033eaf751fae2ccf09 = L.circleMarker(
+                [51.4816, -0.191],
+                {"bubblingMouseEvents": true, "color": "#8A2BE2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8A2BE2", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9f0d4702c5b3ef1d613be3293d84bd61);
+        
+    
+        var popup_831b85b1d238338f325078fa8ebf37e5 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_80713b67e45de50009873d33a8369043 = $(`<div id="html_80713b67e45de50009873d33a8369043" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; min-width: 160px; text-align: center;">         <b style="font-size: 13px;">Stamford Bridge</b><br>         <span style="font-size: 11px; color: #666;">Node ID: <code>3946099602</code></span><br><br>         <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=51.4816,-0.191" target="_blank" style="display: inline-block; padding: 5px 10px; background-color: #4285F4; color: white; text-decoration: none; border-radius: 4px; font-size: 11px; font-weight: bold;">             📸 Abrir Street View         </a>     </div>     </div>`)[0];
+                popup_831b85b1d238338f325078fa8ebf37e5.setContent(html_80713b67e45de50009873d33a8369043);
+            
+        
+
+        circle_marker_fb042d55759368033eaf751fae2ccf09.bindPopup(popup_831b85b1d238338f325078fa8ebf37e5)
+        ;
+
+        
+    
+    
+            var circle_marker_88366fb31a8c0ab680793865cb00e3e5 = L.circleMarker(
+                [51.4749, -0.2216],
+                {"bubblingMouseEvents": true, "color": "#8A2BE2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8A2BE2", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9f0d4702c5b3ef1d613be3293d84bd61);
+        
+    
+        var popup_b1f0fe3ad958ade4f90f0c019ea9138e = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_f08002f94803b6ad65160cd5a84a35bc = $(`<div id="html_f08002f94803b6ad65160cd5a84a35bc" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; min-width: 160px; text-align: center;">         <b style="font-size: 13px;">Craven Cottage</b><br>         <span style="font-size: 11px; color: #666;">Node ID: <code>20917302</code></span><br><br>         <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=51.4749,-0.2216" target="_blank" style="display: inline-block; padding: 5px 10px; background-color: #4285F4; color: white; text-decoration: none; border-radius: 4px; font-size: 11px; font-weight: bold;">             📸 Abrir Street View         </a>     </div>     </div>`)[0];
+                popup_b1f0fe3ad958ade4f90f0c019ea9138e.setContent(html_f08002f94803b6ad65160cd5a84a35bc);
+            
+        
+
+        circle_marker_88366fb31a8c0ab680793865cb00e3e5.bindPopup(popup_b1f0fe3ad958ade4f90f0c019ea9138e)
+        ;
+
+        
+    
+    
+            var circle_marker_0aec590673faa598bfa018736785e36f = L.circleMarker(
+                [51.5387, -0.0166],
+                {"bubblingMouseEvents": true, "color": "#8A2BE2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8A2BE2", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9f0d4702c5b3ef1d613be3293d84bd61);
+        
+    
+        var popup_c550576d15f7e3bfe19bf430e5c61f4a = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_d378fca415019146838d219a84d89ee8 = $(`<div id="html_d378fca415019146838d219a84d89ee8" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; min-width: 160px; text-align: center;">         <b style="font-size: 13px;">London Stadium</b><br>         <span style="font-size: 11px; color: #666;">Node ID: <code>5941334216</code></span><br><br>         <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=51.5387,-0.0166" target="_blank" style="display: inline-block; padding: 5px 10px; background-color: #4285F4; color: white; text-decoration: none; border-radius: 4px; font-size: 11px; font-weight: bold;">             📸 Abrir Street View         </a>     </div>     </div>`)[0];
+                popup_c550576d15f7e3bfe19bf430e5c61f4a.setContent(html_d378fca415019146838d219a84d89ee8);
+            
+        
+
+        circle_marker_0aec590673faa598bfa018736785e36f.bindPopup(popup_c550576d15f7e3bfe19bf430e5c61f4a)
+        ;
+
+        
+    
+    
+            var circle_marker_8aa6bd432d3b781f426aab3ab2ee61bb = L.circleMarker(
+                [51.5007, -0.1246],
+                {"bubblingMouseEvents": true, "color": "#8A2BE2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8A2BE2", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9f0d4702c5b3ef1d613be3293d84bd61);
+        
+    
+        var popup_e3e6647992979acf2828b9bd4cc25787 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_e3257b172a39708fd4dfa5f3df7a4635 = $(`<div id="html_e3257b172a39708fd4dfa5f3df7a4635" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; min-width: 160px; text-align: center;">         <b style="font-size: 13px;">Big Ben Westminster Abbey</b><br>         <span style="font-size: 11px; color: #666;">Node ID: <code>107751</code></span><br><br>         <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=51.5007,-0.1246" target="_blank" style="display: inline-block; padding: 5px 10px; background-color: #4285F4; color: white; text-decoration: none; border-radius: 4px; font-size: 11px; font-weight: bold;">             📸 Abrir Street View         </a>     </div>     </div>`)[0];
+                popup_e3e6647992979acf2828b9bd4cc25787.setContent(html_e3257b172a39708fd4dfa5f3df7a4635);
+            
+        
+
+        circle_marker_8aa6bd432d3b781f426aab3ab2ee61bb.bindPopup(popup_e3e6647992979acf2828b9bd4cc25787)
+        ;
+
+        
+    
+    
+            var circle_marker_f68e9274ca058372de28be0d1923b747 = L.circleMarker(
+                [51.5055, -0.0754],
+                {"bubblingMouseEvents": true, "color": "#8A2BE2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8A2BE2", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9f0d4702c5b3ef1d613be3293d84bd61);
+        
+    
+        var popup_8d336a0dadf9bbdf0059c4dd9057b089 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_0c59d742b8d7289a0edcc6c95b127224 = $(`<div id="html_0c59d742b8d7289a0edcc6c95b127224" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; min-width: 160px; text-align: center;">         <b style="font-size: 13px;">Tower Bridge</b><br>         <span style="font-size: 11px; color: #666;">Node ID: <code>130203011</code></span><br><br>         <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=51.5055,-0.0754" target="_blank" style="display: inline-block; padding: 5px 10px; background-color: #4285F4; color: white; text-decoration: none; border-radius: 4px; font-size: 11px; font-weight: bold;">             📸 Abrir Street View         </a>     </div>     </div>`)[0];
+                popup_8d336a0dadf9bbdf0059c4dd9057b089.setContent(html_0c59d742b8d7289a0edcc6c95b127224);
+            
+        
+
+        circle_marker_f68e9274ca058372de28be0d1923b747.bindPopup(popup_8d336a0dadf9bbdf0059c4dd9057b089)
+        ;
+
+        
+    
+    
+            var circle_marker_5b7340100354768f9fb817e2a8401b99 = L.circleMarker(
+                [51.5138, -0.0984],
+                {"bubblingMouseEvents": true, "color": "#8A2BE2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8A2BE2", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9f0d4702c5b3ef1d613be3293d84bd61);
+        
+    
+        var popup_0f1e699af8a4434630f830b4012f148c = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_2abda18197b278782fb62d14611f41dd = $(`<div id="html_2abda18197b278782fb62d14611f41dd" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; min-width: 160px; text-align: center;">         <b style="font-size: 13px;">St Pauls Cathedral</b><br>         <span style="font-size: 11px; color: #666;">Node ID: <code>1678452797</code></span><br><br>         <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=51.5138,-0.0984" target="_blank" style="display: inline-block; padding: 5px 10px; background-color: #4285F4; color: white; text-decoration: none; border-radius: 4px; font-size: 11px; font-weight: bold;">             📸 Abrir Street View         </a>     </div>     </div>`)[0];
+                popup_0f1e699af8a4434630f830b4012f148c.setContent(html_2abda18197b278782fb62d14611f41dd);
+            
+        
+
+        circle_marker_5b7340100354768f9fb817e2a8401b99.bindPopup(popup_0f1e699af8a4434630f830b4012f148c)
+        ;
+
+        
+    
+    
+            var circle_marker_2609216f3643df1fdbdd3b624830eb04 = L.circleMarker(
+                [51.5194, -0.127],
+                {"bubblingMouseEvents": true, "color": "#8A2BE2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8A2BE2", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9f0d4702c5b3ef1d613be3293d84bd61);
+        
+    
+        var popup_09be5b257ccb20475b422b0bdfbc5578 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_c43c444605e5197c2b9fa21ded941a85 = $(`<div id="html_c43c444605e5197c2b9fa21ded941a85" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; min-width: 160px; text-align: center;">         <b style="font-size: 13px;">British Museum</b><br>         <span style="font-size: 11px; color: #666;">Node ID: <code>14791182</code></span><br><br>         <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=51.5194,-0.127" target="_blank" style="display: inline-block; padding: 5px 10px; background-color: #4285F4; color: white; text-decoration: none; border-radius: 4px; font-size: 11px; font-weight: bold;">             📸 Abrir Street View         </a>     </div>     </div>`)[0];
+                popup_09be5b257ccb20475b422b0bdfbc5578.setContent(html_c43c444605e5197c2b9fa21ded941a85);
+            
+        
+
+        circle_marker_2609216f3643df1fdbdd3b624830eb04.bindPopup(popup_09be5b257ccb20475b422b0bdfbc5578)
+        ;
+
+        
+    
+    
+            var circle_marker_9944e023d479046994e88eaf9f2d8530 = L.circleMarker(
+                [51.5033, -0.1195],
+                {"bubblingMouseEvents": true, "color": "#8A2BE2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8A2BE2", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9f0d4702c5b3ef1d613be3293d84bd61);
+        
+    
+        var popup_087109a75f5e3cd319f11ce094739a0b = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_a1f96627a189e54701197c7878bed60b = $(`<div id="html_a1f96627a189e54701197c7878bed60b" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; min-width: 160px; text-align: center;">         <b style="font-size: 13px;">London Eye</b><br>         <span style="font-size: 11px; color: #666;">Node ID: <code>12354833</code></span><br><br>         <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=51.5033,-0.1195" target="_blank" style="display: inline-block; padding: 5px 10px; background-color: #4285F4; color: white; text-decoration: none; border-radius: 4px; font-size: 11px; font-weight: bold;">             📸 Abrir Street View         </a>     </div>     </div>`)[0];
+                popup_087109a75f5e3cd319f11ce094739a0b.setContent(html_a1f96627a189e54701197c7878bed60b);
+            
+        
+
+        circle_marker_9944e023d479046994e88eaf9f2d8530.bindPopup(popup_087109a75f5e3cd319f11ce094739a0b)
+        ;
+
+        
+    
+    
+            var circle_marker_308e003a47ded598e0600114a967498b = L.circleMarker(
+                [51.5014, -0.1419],
+                {"bubblingMouseEvents": true, "color": "#8A2BE2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8A2BE2", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9f0d4702c5b3ef1d613be3293d84bd61);
+        
+    
+        var popup_42d5074fd1f7c8c6984154e27e916b3f = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_9b2d3c26f6623145fdd3b99d80e78d01 = $(`<div id="html_9b2d3c26f6623145fdd3b99d80e78d01" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; min-width: 160px; text-align: center;">         <b style="font-size: 13px;">Buckingham Palace</b><br>         <span style="font-size: 11px; color: #666;">Node ID: <code>1270370717</code></span><br><br>         <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=51.5014,-0.1419" target="_blank" style="display: inline-block; padding: 5px 10px; background-color: #4285F4; color: white; text-decoration: none; border-radius: 4px; font-size: 11px; font-weight: bold;">             📸 Abrir Street View         </a>     </div>     </div>`)[0];
+                popup_42d5074fd1f7c8c6984154e27e916b3f.setContent(html_9b2d3c26f6623145fdd3b99d80e78d01);
+            
+        
+
+        circle_marker_308e003a47ded598e0600114a967498b.bindPopup(popup_42d5074fd1f7c8c6984154e27e916b3f)
+        ;
+
+        
+    
+    
+            var circle_marker_34f3d2a457110db98388a8032012ce0a = L.circleMarker(
+                [51.5416, -0.1458],
+                {"bubblingMouseEvents": true, "color": "#8A2BE2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8A2BE2", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9f0d4702c5b3ef1d613be3293d84bd61);
+        
+    
+        var popup_98b2160a2c4f21e153513252e2f7e3e1 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_ae29164e98396cb34cefdd9a4dc2c534 = $(`<div id="html_ae29164e98396cb34cefdd9a4dc2c534" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; min-width: 160px; text-align: center;">         <b style="font-size: 13px;">Camden Market</b><br>         <span style="font-size: 11px; color: #666;">Node ID: <code>6638904940</code></span><br><br>         <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=51.5416,-0.1458" target="_blank" style="display: inline-block; padding: 5px 10px; background-color: #4285F4; color: white; text-decoration: none; border-radius: 4px; font-size: 11px; font-weight: bold;">             📸 Abrir Street View         </a>     </div>     </div>`)[0];
+                popup_98b2160a2c4f21e153513252e2f7e3e1.setContent(html_ae29164e98396cb34cefdd9a4dc2c534);
+            
+        
+
+        circle_marker_34f3d2a457110db98388a8032012ce0a.bindPopup(popup_98b2160a2c4f21e153513252e2f7e3e1)
+        ;
+
+        
+    
+    
+            var circle_marker_96eabbe4daacd207460cc09b1e7a8bff = L.circleMarker(
+                [51.5081, -0.0759],
+                {"bubblingMouseEvents": true, "color": "#8A2BE2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8A2BE2", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9f0d4702c5b3ef1d613be3293d84bd61);
+        
+    
+        var popup_c710ab8cd74d086ecf6223764bbd6d35 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_4786cb568790314497cfda583655a5f9 = $(`<div id="html_4786cb568790314497cfda583655a5f9" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; min-width: 160px; text-align: center;">         <b style="font-size: 13px;">Tower of London</b><br>         <span style="font-size: 11px; color: #666;">Node ID: <code>1683542642</code></span><br><br>         <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=51.5081,-0.0759" target="_blank" style="display: inline-block; padding: 5px 10px; background-color: #4285F4; color: white; text-decoration: none; border-radius: 4px; font-size: 11px; font-weight: bold;">             📸 Abrir Street View         </a>     </div>     </div>`)[0];
+                popup_c710ab8cd74d086ecf6223764bbd6d35.setContent(html_4786cb568790314497cfda583655a5f9);
+            
+        
+
+        circle_marker_96eabbe4daacd207460cc09b1e7a8bff.bindPopup(popup_c710ab8cd74d086ecf6223764bbd6d35)
+        ;
+
+        
+    
+    
+            var circle_marker_9e2c5ebca8b8ad0d6be6ef91cbec7e28 = L.circleMarker(
+                [51.5548927, -0.1496958],
+                {"bubblingMouseEvents": true, "color": "#8A2BE2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8A2BE2", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9f0d4702c5b3ef1d613be3293d84bd61);
+        
+    
+        var popup_9b237956b704a7df153a7f9048208f22 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_2d5f7896c38e0f470934cec3f93588a6 = $(`<div id="html_2d5f7896c38e0f470934cec3f93588a6" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; min-width: 160px; text-align: center;">         <b style="font-size: 13px;">Gods Brand</b><br>         <span style="font-size: 11px; color: #666;">Node ID: <code>27574386</code></span><br><br>         <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=51.5548927,-0.1496958" target="_blank" style="display: inline-block; padding: 5px 10px; background-color: #4285F4; color: white; text-decoration: none; border-radius: 4px; font-size: 11px; font-weight: bold;">             📸 Abrir Street View         </a>     </div>     </div>`)[0];
+                popup_9b237956b704a7df153a7f9048208f22.setContent(html_2d5f7896c38e0f470934cec3f93588a6);
+            
+        
+
+        circle_marker_9e2c5ebca8b8ad0d6be6ef91cbec7e28.bindPopup(popup_9b237956b704a7df153a7f9048208f22)
+        ;
+
+        
+    
+    
+            var circle_marker_992024533b06e6231b6310e718947fef = L.circleMarker(
+                [51.5112422, -0.0861296],
+                {"bubblingMouseEvents": true, "color": "#8A2BE2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8A2BE2", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9f0d4702c5b3ef1d613be3293d84bd61);
+        
+    
+        var popup_24b0d3993b7763428b29e2d08e9bb3d0 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_f36828a8ae9fa2c960c29cc7bd7d9cca = $(`<div id="html_f36828a8ae9fa2c960c29cc7bd7d9cca" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; min-width: 160px; text-align: center;">         <b style="font-size: 13px;">Sky Garden</b><br>         <span style="font-size: 11px; color: #666;">Node ID: <code>5227220848</code></span><br><br>         <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=51.5112422,-0.0861296" target="_blank" style="display: inline-block; padding: 5px 10px; background-color: #4285F4; color: white; text-decoration: none; border-radius: 4px; font-size: 11px; font-weight: bold;">             📸 Abrir Street View         </a>     </div>     </div>`)[0];
+                popup_24b0d3993b7763428b29e2d08e9bb3d0.setContent(html_f36828a8ae9fa2c960c29cc7bd7d9cca);
+            
+        
+
+        circle_marker_992024533b06e6231b6310e718947fef.bindPopup(popup_24b0d3993b7763428b29e2d08e9bb3d0)
+        ;
+
+        
+    
+    
+            var circle_marker_0f2a65c6eb5fd9112fc41eb96d5bb472 = L.circleMarker(
+                [51.5169, -0.2120705],
+                {"bubblingMouseEvents": true, "color": "#8A2BE2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8A2BE2", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9f0d4702c5b3ef1d613be3293d84bd61);
+        
+    
+        var popup_7e9abfbbec78b5a374dd7dc18a8769fe = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_ac096c5f8f614a9562f685403f94323b = $(`<div id="html_ac096c5f8f614a9562f685403f94323b" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; min-width: 160px; text-align: center;">         <b style="font-size: 13px;">Notting Hill</b><br>         <span style="font-size: 11px; color: #666;">Node ID: <code>254753898</code></span><br><br>         <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=51.5169,-0.2120705" target="_blank" style="display: inline-block; padding: 5px 10px; background-color: #4285F4; color: white; text-decoration: none; border-radius: 4px; font-size: 11px; font-weight: bold;">             📸 Abrir Street View         </a>     </div>     </div>`)[0];
+                popup_7e9abfbbec78b5a374dd7dc18a8769fe.setContent(html_ac096c5f8f614a9562f685403f94323b);
+            
+        
+
+        circle_marker_0f2a65c6eb5fd9112fc41eb96d5bb472.bindPopup(popup_7e9abfbbec78b5a374dd7dc18a8769fe)
+        ;
+
+        
+    
+    
+            var circle_marker_dbaf97cc2824c6f15983ed035a390dc8 = L.circleMarker(
+                [51.5098, -0.1369],
+                {"bubblingMouseEvents": true, "color": "#8A2BE2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8A2BE2", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9f0d4702c5b3ef1d613be3293d84bd61);
+        
+    
+        var popup_e529efc71c42f2898fedd51b19f2706c = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_d4e71f7c9495ff6ea10b2ef3e0816dd1 = $(`<div id="html_d4e71f7c9495ff6ea10b2ef3e0816dd1" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; min-width: 160px; text-align: center;">         <b style="font-size: 13px;">Piccadilly Circus</b><br>         <span style="font-size: 11px; color: #666;">Node ID: <code>1493458889</code></span><br><br>         <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=51.5098,-0.1369" target="_blank" style="display: inline-block; padding: 5px 10px; background-color: #4285F4; color: white; text-decoration: none; border-radius: 4px; font-size: 11px; font-weight: bold;">             📸 Abrir Street View         </a>     </div>     </div>`)[0];
+                popup_e529efc71c42f2898fedd51b19f2706c.setContent(html_d4e71f7c9495ff6ea10b2ef3e0816dd1);
+            
+        
+
+        circle_marker_dbaf97cc2824c6f15983ed035a390dc8.bindPopup(popup_e529efc71c42f2898fedd51b19f2706c)
+        ;
+
+        
+    
+    
+            var circle_marker_990e2c3ad2a379a9e1ce713bb772c22f = L.circleMarker(
+                [51.508, -0.1293],
+                {"bubblingMouseEvents": true, "color": "#8A2BE2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8A2BE2", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9f0d4702c5b3ef1d613be3293d84bd61);
+        
+    
+        var popup_ddbacd2a5e634f8668e0844cbaa3f348 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_a59bf4f612c62f96398e457ce2f1b2c7 = $(`<div id="html_a59bf4f612c62f96398e457ce2f1b2c7" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; min-width: 160px; text-align: center;">         <b style="font-size: 13px;">Trafalgar Square</b><br>         <span style="font-size: 11px; color: #666;">Node ID: <code>9512922</code></span><br><br>         <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=51.508,-0.1293" target="_blank" style="display: inline-block; padding: 5px 10px; background-color: #4285F4; color: white; text-decoration: none; border-radius: 4px; font-size: 11px; font-weight: bold;">             📸 Abrir Street View         </a>     </div>     </div>`)[0];
+                popup_ddbacd2a5e634f8668e0844cbaa3f348.setContent(html_a59bf4f612c62f96398e457ce2f1b2c7);
+            
+        
+
+        circle_marker_990e2c3ad2a379a9e1ce713bb772c22f.bindPopup(popup_ddbacd2a5e634f8668e0844cbaa3f348)
+        ;
+
+        
+    
+    
+            var circle_marker_63d6c82c3f860e3aa9ee036d71ab9806 = L.circleMarker(
+                [51.5152, -0.1446],
+                {"bubblingMouseEvents": true, "color": "#8A2BE2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8A2BE2", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9f0d4702c5b3ef1d613be3293d84bd61);
+        
+    
+        var popup_0d52ae75ee6cb7481b97cb78122654d4 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_d5d6f909f1b5a7683783544a4ebb5ff5 = $(`<div id="html_d5d6f909f1b5a7683783544a4ebb5ff5" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; min-width: 160px; text-align: center;">         <b style="font-size: 13px;">Oxford Street</b><br>         <span style="font-size: 11px; color: #666;">Node ID: <code>14319763848</code></span><br><br>         <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=51.5152,-0.1446" target="_blank" style="display: inline-block; padding: 5px 10px; background-color: #4285F4; color: white; text-decoration: none; border-radius: 4px; font-size: 11px; font-weight: bold;">             📸 Abrir Street View         </a>     </div>     </div>`)[0];
+                popup_0d52ae75ee6cb7481b97cb78122654d4.setContent(html_d5d6f909f1b5a7683783544a4ebb5ff5);
+            
+        
+
+        circle_marker_63d6c82c3f860e3aa9ee036d71ab9806.bindPopup(popup_0d52ae75ee6cb7481b97cb78122654d4)
+        ;
+
+        
+    
+    
+            var circle_marker_239d2d714518ef9c445f9b3fb6d8d293 = L.circleMarker(
+                [51.532, -0.1239],
+                {"bubblingMouseEvents": true, "color": "#8A2BE2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8A2BE2", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9f0d4702c5b3ef1d613be3293d84bd61);
+        
+    
+        var popup_3bef68f7be304ea37df3ef7da91c5aeb = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_8e0166f358eebae3a9b8eef0ca503849 = $(`<div id="html_8e0166f358eebae3a9b8eef0ca503849" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; min-width: 160px; text-align: center;">         <b style="font-size: 13px;">Kings Cross Station</b><br>         <span style="font-size: 11px; color: #666;">Node ID: <code>415961258</code></span><br><br>         <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=51.532,-0.1239" target="_blank" style="display: inline-block; padding: 5px 10px; background-color: #4285F4; color: white; text-decoration: none; border-radius: 4px; font-size: 11px; font-weight: bold;">             📸 Abrir Street View         </a>     </div>     </div>`)[0];
+                popup_3bef68f7be304ea37df3ef7da91c5aeb.setContent(html_8e0166f358eebae3a9b8eef0ca503849);
+            
+        
+
+        circle_marker_239d2d714518ef9c445f9b3fb6d8d293.bindPopup(popup_3bef68f7be304ea37df3ef7da91c5aeb)
+        ;
+
+        
+    
+</script>
+</html>
